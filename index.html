@@ -360,7 +360,7 @@ function buy(k){
 }
 function openMystery(i){
   S.cells[i] = null; bump(3); const r = Math.random(); fx.open(i);
-  if (r < .32){ const g = Math.max(60, S.orders.reduce((a, o) => a + o.pay, 0)); earn(g); fx.jackpot('JACKPOT! +' + fmt(g), '#ffd34d', 60); fx.coins(i, 24); sfx('win'); }
+  if (r < .32){ const g = Math.max(60, S.orders.reduce((a, o) => a + o.pay, 0)); earn(g); fx.jackpot('TREASURE! +' + fmt(g), '#ffd34d', 60); fx.coins(i, 24); sfx('win'); }
   else if (r < .54){ const t = Math.min(MAXT - 2, Math.max(baseT() + 1, S.maxMade - 1)); put(i, t); fx.text(i, 'Rare item!', '#8ff3ea', 24); sfx('win'); }
   else if (r < .72){ goldT = 12; fx.jackpot('PARCEL RUSH!', '#ff8a1f', 30); sfx('win'); }
   else if (r < .86){ for (let n = 0; n < 5; n++) spawn(); fx.text(i, '5 parcels!', '#fff', 24); }
