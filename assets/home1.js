@@ -57,7 +57,7 @@ const HOME = (() => {
   let tipT = 0; function tip(s, sec = 4){ const e = el.querySelector('#hTip'); e.textContent = s; e.classList.add('on'); tipT = sec; }
   const wants = () => ({b: BASE.some((_, k) => baseCan(k)), s: S.shipLv < LV && S.coins >= shipCost(), c: [0, 1, 2].some(k => met(k) && S.crewLv[k] < LV && S.coins >= crewCost(k)), d: false});
   function head(){ const n = growth(), [a, b] = el.querySelector('#hName').children; set(a, rank(n)); set(b, `Base Lv ${n}`); set(el.querySelector('#hCoin b'), fmt(S.coins)); const can = wants(); for (const x of el.querySelectorAll('#hNav button')){ x.classList.toggle('can', can[x.dataset.tab]); x.classList.toggle('on', x.dataset.tab === tab); } }
-  function size(){ if (!on) return; vw = el.clientWidth; vh = el.clientHeight; dpr = Math.min(res, devicePixelRatio || 1); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); fit = vh / H; measure(); hold2(); }
+  function size(){ if (!on) return; vw = el.clientWidth; vh = el.clientHeight; dpr = Math.min(res, devicePixelRatio || 1); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); fit = Math.max(vh / H, vw / W); measure(); hold2(); }
   function measure(){ const p = el.querySelector('#hPanel'); panelH = p.hidden ? 84 : p.offsetHeight + 84; }
 
   
@@ -161,7 +161,7 @@ const HOME = (() => {
   function spark(x, y, r, col, a){ const q = glow(col); if (!q) return; c.globalAlpha = a; c.drawImage(q, x - r, y - r, r * 2, r * 2); }
   function draw(){
     const s = fit * cam.z, sk = im('sky'), ld = im('land'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalAlpha = 1; c.fillStyle = '#04050b'; c.fillRect(0, 0, vw, vh);
-    if (ok(sk)){ const z = .44 + .05 * cam.z, sw = 1536 * z * vh / 1024 * 1.25, sh = sw / 1.5, px = (cam.x / W - .5) * (sw - vw) * .62 + (sw - vw) * .74; c.drawImage(sk, -px, -sh * .03 - (cam.y - 512) * s * .25 - 12, sw, sh); }
+    if (ok(sk)){ const z = .44 + .05 * cam.z, sw = Math.max(1536 * z * vh / 1024 * 1.25, vw * 1.15), sh = sw / 1.5, px = (cam.x / W - .5) * (sw - vw) * .62 + (sw - vw) * .74; c.drawImage(sk, -px, -sh * .03 - (cam.y - 512) * s * .25 - 12, sw, sh); }
     for (let i = 0; i < 16; i++){ const x = (i * 97.3 % 100) / 100 * vw, y = (i * 41.7 % 30) / 100 * vh; c.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * (.5 + i % 4 * .25) + i * 2)); c.fillStyle = '#eaf2ff'; c.fillRect(x, y, 1.3, 1.3); }
     for (const m of meteors){ const x = m.x * vw - m.t * 190, y = m.y * vh + m.t * 80; c.globalAlpha = Math.sin(m.t / .8 * Math.PI) * .9; const q = c.createLinearGradient(x, y, x + 60, y - 25); q.addColorStop(0, '#fff'); q.addColorStop(1, '#9cc8ff00'); c.strokeStyle = q; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 60, y - 25); c.stroke(); }
     c.globalAlpha = 1; c.setTransform(dpr * s, 0, 0, dpr * s, dpr * (vw / 2 - cam.x * s), dpr * (vh / 2 - cam.y * s)); if (ok(ld)) c.drawImage(ld, 0, 0, W, H); hits = []; lit.length = 0; const L = [];
